@@ -1,4 +1,4 @@
-def call (String giturl, String gittoken) {
+def call (String giturl, String githubtoken) {
 pipeline {
     agent { label "QA-server" }
 
@@ -10,7 +10,7 @@ pipeline {
                     $class: 'GitSCM',
                     branches: [[name: '*/main']],
                     userRemoteConfigs: [[
-                        url: giturl,,
+                        url: giturl,
                         credentialsId: githubtoken
                     ]]
                 ])
